@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Авторизація | ІС Управління ІТ-Проєктами{% endblock %}
+
+{% block content %}
+<div class="login-wrapper">
+    <div class="login-card">
+        <div class="login-header">
+            <h2>Вхід до системи</h2>
+            <p>Управління життєвим циклом ІТ-проєктів</p>
+        </div>
+        
+        <form method="POST" action="{{ url_for('login') }}">
+            <div class="form-group">
+                <label for="username">Логін</label>
+                <input type="text" id="username" name="username" class="form-control" required autofocus placeholder="Введіть логін (напр. admin)">
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Пароль</label>
+                <input type="password" id="password" name="password" class="form-control" required placeholder="Введіть пароль (напр. 1234)">
+            </div>
+            
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Увійти</button>
+        </form>
+        
+        <div style="margin-top: 1.5rem; text-align: center; font-size: 0.85rem; color: var(--text-muted);">
+            
+        </div>
+    </div>
+</div>
+{% endblock %}

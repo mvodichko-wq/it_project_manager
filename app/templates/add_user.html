@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Додати користувача | ІС Управління ІТ-Проєктами{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">Реєстрація нового користувача</h1>
+</div>
+
+<div style="max-width: 500px; margin: 0 auto;">
+    <div class="card">
+        <form method="POST" action="{{ url_for('add_user') }}">
+            <div class="form-group">
+                <label for="username">Логін користувача *</label>
+                <input type="text" id="username" name="username" class="form-control" required placeholder="Наприклад: developer_alex">
+            </div>
+
+            <div class="form-group">
+                <label for="password">Пароль *</label>
+                <input type="password" id="password" name="password" class="form-control" required placeholder="Введіть надійний пароль">
+            </div>
+
+            <div class="form-group">
+                <label for="role">Роль у системі</label>
+                <select id="role" name="role" class="form-control">
+                    <option value="user">Користувач (User)</option>
+                    <option value="manager">Менеджер (Project Manager)</option>
+                    <option value="admin">Адміністратор (Admin)</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+                Додати користувача
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

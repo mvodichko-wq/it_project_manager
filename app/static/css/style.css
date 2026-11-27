@@ -1,0 +1,514 @@
+/* ==========================================================================
+   ОСНОВНІ ЗМІННІ ТА КОЛЬОРОВА ПАЛІТРА (ЖОВТО-СІРА ТЕМА)
+   ========================================================================== */
+:root {
+    /* Тло та поверхні */
+    --bg-dark: #1e2022;         /* Глибоке темно-сіре тло */
+    --bg-surface: #282c34;       /* Вугільно-сірий для карток, панелей та блоків */
+    --bg-surface-light: #32363e; /* Світліший сірий для полів вводу та елементів списку */
+    --bg-surface-hover: #3d424b; /* Стан при наведенні курсора */
+
+    /* Текст */
+    --text-primary: #f0f2f5;     /* Основний світлий текст */
+    --text-muted: #a0a5b1;       /* Приглушений сірий для підписів та дат */
+    --text-dark: #121314;        /* Темний текст для контрастних жовтих кнопок */
+
+    /* Акцентні кольори (М'який бурштиново-жовтий) */
+    --accent-yellow: #e6b800;    /* Основний м'який жовтий */
+    --accent-yellow-hover: #ffd000; /* Яскравіший жовтий при наведенні */
+    --accent-yellow-soft: rgba(230, 184, 0, 0.15); /* Прозорий жовтий для фону повідомлень */
+
+    /* Статуси та межі */
+    --border-color: #3e4249;     /* Нейтральна сіра рамка */
+    --color-success: #2ea043;    /* Зелений (для статусу "Виконано") */
+    --color-warning: #d97706;    /* Помаранчевий (для важливих сповіщень) */
+    --color-danger: #e53e3e;     /* Червоний (для помилок) */
+
+    /* Тіні та радіуси */
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --shadow-main: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+/* ==========================================================================
+   ЗАГАЛЬНІ СТИЛІ ТА СКИНУТТЯ (RESET)
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+a {
+    color: var(--accent-yellow);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: var(--accent-yellow-hover);
+}
+
+/* ==========================================================================
+   ВЕРХНЯ НАВІГАЦІЙНА ПАНЕЛЬ (NAVBAR)
+   ========================================================================== */
+.navbar {
+    background-color: var(--bg-surface);
+    border-bottom: 2px solid var(--accent-yellow);
+    padding: 0.8rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.navbar-brand {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.navbar-brand span {
+    color: var(--accent-yellow);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.nav-links a {
+    color: var(--text-muted);
+    font-weight: 500;
+    padding: 0.4rem 0.8rem;
+    border-radius: var(--radius-sm);
+    transition: all 0.2s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--text-primary);
+    background-color: var(--bg-surface-light);
+}
+
+.user-badge {
+    background-color: var(--accent-yellow-soft);
+    color: var(--accent-yellow);
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border: 1px solid var(--accent-yellow);
+}
+
+/* ==========================================================================
+   КОНТЕЙНЕР ТА ОСНОВНИЙ МАКЕТ
+   ========================================================================== */
+.main-container {
+    max-width: 1200px;
+    width: 100%;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+    flex: 1;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.page-title {
+    font-size: 1.8rem;
+    color: var(--text-primary);
+}
+
+/* ==========================================================================
+   ФОРМИ ТА КНОПКИ
+   ========================================================================== */
+.card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 1.8rem;
+    box-shadow: var(--shadow-main);
+    margin-bottom: 1.5rem;
+}
+
+.form-group {
+    margin-bottom: 1.2rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.4rem;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.form-control {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background-color: var(--bg-surface-light);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-control:focus {
+    border-color: var(--accent-yellow);
+    box-shadow: 0 0 0 3px var(--accent-yellow-soft);
+}
+
+textarea.form-control {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* Кнопки */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.7rem 1.4rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    gap: 8px;
+}
+
+.btn-primary {
+    background-color: var(--accent-yellow);
+    color: var(--text-dark);
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-yellow-hover);
+    box-shadow: 0 4px 12px rgba(230, 184, 0, 0.3);
+}
+
+.btn-secondary {
+    background-color: var(--bg-surface-light);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+    background-color: var(--bg-surface-hover);
+}
+
+/* ==========================================================================
+   ВІКНО АВТОРИЗАЦІЇ (LOGIN)
+   ========================================================================== */
+.login-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-top: 4px solid var(--accent-yellow);
+    border-radius: var(--radius-md);
+    padding: 2.5rem;
+    box-shadow: var(--shadow-main);
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.login-header h2 {
+    color: var(--text-primary);
+    font-size: 1.6rem;
+    margin-bottom: 0.5rem;
+}
+
+.login-header p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   ГОЛОВНЕ ВІКНО СИСТЕМИ (DASHBOARD)
+   ========================================================================== */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+}
+
+.project-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent-yellow);
+}
+
+.project-card-title {
+    font-size: 1.25rem;
+    color: var(--text-primary);
+    margin-bottom: 0.6rem;
+}
+
+.project-card-desc {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 1.2rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.project-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border-color);
+    padding-top: 0.8rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* ==========================================================================
+   ВІКНО ОКРЕМОГО ПРОЄКТУ (TABS, CHAT, GEMINI, CALENDAR)
+   ========================================================================== */
+.project-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1.5rem;
+}
+
+@media (max-width: 992px) {
+    .project-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Вкладки або секції проєкту */
+.section-title {
+    font-size: 1.2rem;
+    color: var(--accent-yellow);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Список етапів */
+.stage-item {
+    background-color: var(--bg-surface-light);
+    border-left: 4px solid var(--accent-yellow);
+    padding: 1rem 1.2rem;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    margin-bottom: 0.8rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.stage-info h4 {
+    color: var(--text-primary);
+    font-size: 1rem;
+}
+
+.stage-info p {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+.stage-badge {
+    background-color: var(--bg-surface);
+    color: var(--accent-yellow);
+    padding: 0.25rem 0.6rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.8rem;
+    border: 1px solid var(--border-color);
+}
+
+/* Віджет ЧАТУ */
+.chat-box {
+    background-color: var(--bg-surface-light);
+    border-radius: var(--radius-sm);
+    height: 320px;
+    overflow-y: auto;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.chat-message {
+    background-color: var(--bg-surface);
+    padding: 0.6rem 0.9rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-color);
+    max-width: 85%;
+}
+
+.chat-author {
+    font-size: 0.75rem;
+    color: var(--accent-yellow);
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+}
+
+.chat-text {
+    font-size: 0.9rem;
+    color: var(--text-primary);
+}
+
+.chat-time {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    text-align: right;
+    margin-top: 0.2rem;
+}
+
+/* Віджет GEMINI */
+.gemini-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--accent-yellow);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    position: relative;
+    box-shadow: 0 0 15px rgba(230, 184, 0, 0.1);
+}
+
+.gemini-response {
+    background-color: var(--bg-surface-light);
+    border-radius: var(--radius-sm);
+    padding: 1rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    white-space: pre-line;
+    color: var(--text-primary);
+    margin-top: 1rem;
+    max-height: 350px;
+    overflow-y: auto;
+}
+
+/* ==========================================================================
+   СПОВІЩЕННЯ (FLASH MESSAGES)
+   ========================================================================== */
+.alert {
+    padding: 0.9rem 1.2rem;
+    border-radius: var(--radius-sm);
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.alert-success {
+    background-color: rgba(46, 160, 67, 0.15);
+    border: 1px solid var(--color-success);
+    color: #4ade80;
+}
+
+.alert-warning {
+    background-color: var(--accent-yellow-soft);
+    border: 1px solid var(--accent-yellow);
+    color: var(--accent-yellow);
+}
+
+.alert-danger {
+    background-color: rgba(229, 62, 62, 0.15);
+    border: 1px solid var(--color-danger);
+    color: #f87171;
+}
+
+/* ==========================================================================
+   ПОДВАЛ (FOOTER)
+   ========================================================================== */
+.footer {
+    background-color: var(--bg-surface);
+    border-top: 1px solid var(--border-color);
+    padding: 1rem;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: auto;
+}
+
+/* ==========================================================================
+   АДАПТИВНИЙ ДИЗАЙН ДЛЯ МОБІЛЬНИХ ПРИСТРОЇВ ТА ПЛАНШЕТІВ (RESPONSIVE)
+   ========================================================================== */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+        text-align: center;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.8rem;
+    }
+
+    .main-container {
+        padding: 0 1rem;
+        margin: 1rem auto;
+    }
+
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 1.2rem;
+    }
+
+    .login-card {
+        padding: 1.5rem;
+    }
+}

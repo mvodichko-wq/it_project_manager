@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Управління користувачами — ІС Управління ІТ-Проєктами{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h2>👥 Управління користувачами системи</h2>
+        <a href="{{ url_for('add_user') }}" class="btn btn-primary" style="text-decoration: none; padding: 10px 20px; background-color: #d69e2e; color: white; border-radius: 4px; font-weight: bold;">+ Додати користувача</a>
+    </div>
+
+    <p style="color: #4a5568; margin-bottom: 20px;">
+        Нижче наведено перелік усіх зареєстрованих користувачів системи. Ви можете керувати їхніми обліковими записами та видаляти неактуальні акаунти.
+    </p>
+
+    {% if users %}
+    <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; margin-top: 10px; text-align: left;">
+            <thead>
+                <tr style="background-color: #edf2f7; border-bottom: 2px solid #cbd5e0;">
+                    <th style="padding: 12px; border: 1px solid #e2e8f0;">ID</th>
+                    <th style="padding: 12px; border: 1px solid #e2e8f0;">Логін (Username)</th>
+                    <th style="padding: 12px; border: 1px solid #e2e8f0;">Роль</th>
+                    <th style="padding: 12px; border: 1px solid #e2e8f0; text-align: center;">Дії</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for u in users %}
+                <tr style="border-bottom: 1px solid #e2e8f0;">
+                    <td style="padding: 12px; border: 1px solid #e2e8f0;">{{ u.user_id }}</td>
+                    <td style="padding: 12px; border: 1px solid #e2e8f0; font-weight: bold;">{{ u.username }}</td>
+                    <td style="padding: 12px; border: 1px solid #e2e8f0;">
+                        {% if u.role == 'admin' %}
+                            <span style="background-color: #feebc8; color: #c05621; padding: 4px 8px; border-radius: 4px; font-size: 0.85rem; font-weight: bold;">Адміністратор</span>
+                        {% else %}
+                            <span style="background-color: #e2e8f0; color: #4a5568; padding: 4px 8px; border-radius: 4px; font-size: 0.85rem;">Користувач</span>
+                        {% endif %}
+                    </td>
+                    <td style="padding: 12px; border: 1px solid #e2e8f0; text-align: center;">
+                        {% if u.user_id != session.get('user_id') %}
+                        <form action="{{ url_for('delete_user', user_id=u.user_id) }}" method="POST" style="display:inline;" onsubmit="return confirm('Ви впевнені, що хочете видалити користувача {{ u.username }}?');">
+                            <button type="submit" style="background-color: #e53e3e; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 0.9rem;">Видалити</button>
+                        </form>
+                        {% else %}
+                        <span style="color: #718096; font-size: 0.85rem; font-style: italic;">(Поточний акаунт)</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p>У системі поки немає інших користувачів.</p>
+    {% endif %}
+</div>
+{% endblock %}

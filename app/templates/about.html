@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Про програму | ІС Управління ІТ-Проєктами{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">Про інформаційну систему</h1>
+</div>
+
+<div class="card" style="text-align: center; padding: 3rem 2rem;">
+    <h2 style="color: var(--accent-yellow); font-size: 2rem; margin-bottom: 1rem;">⚡ IT Project Lifecycle Management System</h2>
+    <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto 2rem auto; line-height: 1.6;">
+        Сучасна інформаційна система для ефективного планування, супроводу та моніторингу життєвого циклу ІТ-проєктів з інтегрованими інструментами командної взаємодії та штучного інтелекту.
+    </p>
+
+    <!-- Блок з інформацією та логотипом (Flexbox для розміщення поруч) -->
+    <div style="display: flex; align-items: center; justify-content: center; gap: 2rem; max-width: 750px; margin: 0 auto 2rem auto; background: var(--bg-surface-light); padding: 1.5rem 2rem; border-radius: var(--radius-md); border: 1px solid var(--border-color); text-align: left; flex-wrap: wrap;">
+        
+        <!-- Ліва частина: інформація та стек -->
+        <div style="flex: 1; min-width: 280px;">
+            <p style="margin-bottom: 0.75rem; color: var(--accent-yellow); font-weight: bold; font-size: 1.05rem;">
+                🏛️ Національний університет «Львівська політехніка»
+            </p>
+            <p style="margin-bottom: 0.5rem;"><strong>Технологічний стек:</strong> Python, Flask, SQLite, HTML5, CSS3, JavaScript</p>
+            <p style="margin-bottom: 0.5rem;"><strong>Інтеграція ШІ:</strong> Google Gemini API (google-genai)</p>
+            <p style="margin-bottom: 0.5rem;"><strong>Колірна палітра:</strong> М'яка жовто-сіра інженерна тема</p>
+            <p style="margin: 0;"><strong>Версія:</strong> 1.0.0 (Production Ready)</p>
+        </div>
+
+        <!-- Права частина: логотип вузу -->
+        <div style="flex-shrink: 0; text-align: center;">
+            <img src="{{ url_for('static', filename='images/images.png') }}" alt="Логотип НУ «Львівська політехніка»" style="max-width: 110px; height: auto; border-radius: 4px; display: block;">
+        </div>
+
+    </div>
+
+    <div>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-primary">Повернутися до головного меню</a>
+    </div>
+</div>
+{% endblock %}

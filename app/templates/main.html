@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}Головна | ІС Управління ІТ-Проєктами{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">Наявні проєкти</h1>
+</div>
+
+<!-- Блок сповіщень про зрив термінів (відображається лише за наявності прострочених етапів) -->
+{% if overdue_stages %}
+<div style="background-color: rgba(198, 40, 40, 0.15); border: 1px solid #c62828; border-left: 5px solid #c62828; padding: 1.2rem; border-radius: var(--radius-md); margin-bottom: 2rem;">
+    <h3 style="color: #ff6b6b; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+        ⚠️ Увага! Виявлено зрив термінів виконання завдань
+    </h3>
+    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">
+        Наступні етапи прострочені та потребують негайної уваги керівництва:
+    </p>
+    <ul style="margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.5rem;">
+        {% for stage in overdue_stages %}
+        <li style="color: var(--text-primary); font-size: 0.95rem;">
+            Проєкт: <strong><a href="{{ url_for('project_detail', project_id=stage.project.project_id) }}" style="color: var(--accent-yellow); text-decoration: none;">{{ stage.project.title }}</a></strong> 
+            ➔ Етап: <em>«{{ stage.title }}»</em> 
+            (Дедлайн був: <span style="color: #ff6b6b; font-weight: bold;">{{ stage.deadline.strftime('%d.%m.%Y') }}</span>, Статус: <strong>{{ stage.status }}</strong>)
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}
+
+<div class="project-layout" style="grid-template-columns: 2fr 1fr;">
+    <!-- Спискова частина з картками проєктів -->
+    <div>
+        {% if projects %}
+            <div class="projects-grid">
+                {% for project in projects %}
+                <div class="project-card">
+                    <div>
+                        <h3 class="project-card-title">{{ project.title }}</h3>
+                        <p class="project-card-desc">
+                            {{ project.description or 'Опис проєкту відсутній.' }}
+                        </p>
+                    </div>
+                    <div class="project-card-footer">
+                        <span>🗓 {{ project.start_date.strftime('%d.%m.%Y') if project.start_date else 'Дата не вказана' }}</span>
+                        <!-- Замінено project.id на project.project_id -->
+                        <a href="{{ url_for('project_detail', project_id=project.project_id) }}" class="btn btn-primary" style="padding: 0.4rem 0.8rem; font-size: 0.85rem;">
+                            Переглянути ➔
+                        </a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="card" style="text-align: center; color: var(--text-muted);">
+                <p>У системі поки немає створених проєктів. Скористайтеся формою праворуч, щоб створити перший проєкт.</p>
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Форма створення нового проєкту -->
+    <div>
+        <div class="card">
+            <h3 class="section-title">➕ Новий проєкт</h3>
+            <form method="POST" action="{{ url_for('dashboard') }}">
+                <div class="form-group">
+                    <label for="title">Назва проєкту *</label>
+                    <input type="text" id="title" name="title" class="form-control" required placeholder="Наприклад: CRM для відділу продажів">
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Опис проєкту</label>
+                    <textarea id="description" name="description" class="form-control" placeholder="Короткий опис завдань та мети проєкту..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="start_date">Дата початку</label>
+                    <input type="date" id="start_date" name="start_date" class="form-control">
+                </div>
+
+                <div class="form-group">
+                    <label for="end_date">Планова дата завершення</label>
+                    <input type="date" id="end_date" name="end_date" class="form-control">
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;">
+                    Створити проєкт
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

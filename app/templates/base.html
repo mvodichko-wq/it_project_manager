@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+    <title>{% block title %}ІС Управління ІТ-Проєктами{% endblock %}</title>
+    <!-- Основний CSS стилів у жовто-сірій гамі -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    {% if session.get('user_id') %}
+    <!-- Верхня навігаційна панель (показується для авторизованих користувачів) -->
+    <nav class="navbar">
+        <a href="{{ url_for('dashboard') }}" class="navbar-brand">
+            ⚡ <span>IT Project</span> Lifecycle
+        </a>
+        <ul class="nav-links">
+            <li><a href="{{ url_for('dashboard') }}">Головна</a></li>
+            
+            {% if session.get('role') == 'admin' %}
+            <li><a href="{{ url_for('admin_users') }}">Користувачі</a></li>
+            <li><a href="{{ url_for('add_user') }}">Додати користувача</a></li>
+            {% endif %}
+
+            <li><a href="{{ url_for('help_page') }}">Допомога</a></li>
+            <li><a href="{{ url_for('about_page') }}">Про програму</a></li>
+            <li><span class="user-badge">👤 {{ session.get('username') }}</span></li>
+            <li><a href="{{ url_for('logout') }}" style="color: #e53e3e;">Вихід</a></li>
+        </ul>
+    </nav>
+    {% endif %}
+
+    <!-- Основний контент сторінки -->
+    <main class="main-container">
+        <!-- Блок Flash-повідомлень (успіх, помилка, попередження) -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Підвал (Footer) -->
+    <footer class="footer">
+        <p>&copy; 2026 Інформаційна система управління життєвим циклом ІТ-проєктів</p>
+    </footer>
+
+</body>
+</html>
